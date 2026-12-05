@@ -115,6 +115,7 @@ input.t{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:1
 .res .dd .die{width:40px;height:40px;padding:6px;animation:drop .5s cubic-bezier(.3,1.6,.5,1) both}
 .res .dd .die i{width:7px;height:7px}
 .res .why{grid-column:1/-1;color:var(--mute);font-size:13px}
+@media (max-height:760px){.stage{height:180px}.cupWrap{transform-origin:50% 100%;bottom:22px;scale:.72}.plate{height:96px;width:min(270px,82%)}.rolled{height:92px;bottom:10px}.rolled .die{width:42px;height:42px;padding:6px}.rolled .die i{width:8px;height:8px}.road{height:50px;margin:0 4px 2px}.bubble{bottom:40px}.bao{width:36px;height:36px;margin-left:-18px;bottom:12px}.track{padding:6px 8px;margin-bottom:4px}.track h3{margin-bottom:4px}.slots{gap:4px}.msg{min-height:48px}.msg strong{font-size:24px}.pl{padding:5px 8px}.players{padding-bottom:4px}.top{margin-bottom:2px}}
 </style>
 </head>
 <body>
@@ -164,6 +165,7 @@ input.t{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:1
   <div class="card">
     <h2>選遊戲 <span id="gameWho" style="color:var(--mute);font-size:13px;font-weight:500"></span></h2>
     <div class="games" id="gameList"></div>
+    <details class="rules" style="margin-top:8px"><summary>📖 看遊戲規則</summary><ol id="rulesBody"></ol></details>
   </div>
   <div class="card" id="setBox">
     <div class="bar" id="nameRow" style="margin-bottom:6px"><input class="t" id="roomName" maxlength="16" placeholder="房間名稱" aria-label="房間名稱"><button class="ghost mini" id="nameBtn" style="min-height:44px">改名</button></div>
@@ -192,6 +194,7 @@ input.t{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:1
   </div>
   <div class="track"><h3><span>倒序 6→1</span><span id="lState"></span></h3><div class="slots" id="lSlots"></div></div>
   <div class="track"><h3><span>正序 1→6</span><span id="rState"></span></h3><div class="slots" id="rSlots"></div></div>
+  <div class="msg" id="msg"></div>
   <div class="stage">
     <div class="plate"></div>
     <div class="rolled" id="rolled"></div>
@@ -207,8 +210,8 @@ input.t{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:1
       </svg>
     </div>
   </div>
-  <div class="msg" id="msg"></div>
   <button class="ghost hide" id="helpBtn" style="width:100%">他斷線了，幫他甩</button>
+  <details class="rules card" style="margin-top:10px"><summary>📖 遊戲規則</summary><ol id="rulesBody2"></ol></details>
   <p class="sub hide" id="watchNote" style="text-align:center">你這局在旁邊看，下一局就能加入</p>
 </section>
 
@@ -239,7 +242,7 @@ function show(id){['home','room','game','result'].forEach(s=>$(s).classList.togg
 
 
 const GAMES={
-  dice:{name:'骰子接龍',emoji:'🎲',desc:'接龍接不上就喝',min:2,max:8},
+  dice:{name:'骰子接龍',emoji:'🎲',desc:'接龍接不上就喝',min:2,max:8,rules:['檯面一開始是空的：倒序那排從 6 接到 1，正序那排從 1 接到 6。','輪到你就甩手機，或按住骰盅左右甩幾下再放開；開盅後能接上的骰子會自動放上檯面，一次可以接好幾顆。','一顆都接不上：喝一杯。骰子全部接完的人就安全了。','兩排都接到底，遊戲結束。補上最後一顆的人，不管手上剩幾顆都免喝。','其他還有骰子的人最後再甩一把，開出幾點就喝幾杯。','有人斷線，輪到他時電腦會自動代打。']},
   soon:{name:'更多遊戲',emoji:'🧧',desc:'敬請期待',soon:true}
 };
 const REC={2:7,3:5,4:4,5:3,6:3,7:2,8:2};
@@ -252,6 +255,7 @@ const now=()=>Date.now()+offset;
 
 let local=false,code='',roomRef=null,R=null,lastSig='';
 const params=new URLSearchParams(location.search);
+if(/ Line\//i.test(navigator.userAgent)&&!params.has('openExternalBrowser')){location.replace(location.href+(location.search?'&':'?')+'openExternalBrowser=1')}
 const inviteCode=(params.get('room')||'').replace(/\D/g,'').slice(0,4);
 
 function norm(r){
@@ -337,6 +341,7 @@ function onRoom(){
   if(!R)return;
   if(!local&&lastHost&&lastHost!==R.host&&R.host===myId)toast('你現在是房主了 👑');
   lastHost=R.host;
+  {const rl=(GAMES[R.game]&&GAMES[R.game].rules||[]).map(t=>`<li>${esc(t)}</li>`).join('');if($('rulesBody2').dataset.g!==R.game){$('rulesBody2').dataset.g=R.game;$('rulesBody2').innerHTML=rl}}
   const s=R.st;
   if(!s){seenGame=false;show('room');renderRoom();return}
   if(s.phase==='over'){show('result');renderResult();return}
@@ -367,6 +372,7 @@ function renderRoom(){
   }
   $('gameList').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="gm ${R.game===k?'on':''}" data-game="${k}" ${g.soon||!host?'disabled':''}><b>${g.emoji} ${esc(g.name)}</b><small>${esc(g.desc)}</small></button>`).join('');
   $('gameWho').textContent=host?'（你可以切換）':'（房主決定）';
+  const rl=(GAMES[R.game]&&GAMES[R.game].rules||[]).map(t=>`<li>${esc(t)}</li>`).join('');$('rulesBody').innerHTML=rl;$('rulesBody2').innerHTML=rl;
   $('pubBtn').textContent=R.pub?'🌐 公開':'🔒 只限邀請';$('pubHint').textContent=R.pub?'大廳看得到，誰都能進來':'只有收到你連結的人能進';
   $('dOut').textContent=R.d;$('dHint').textContent=R.d===REC[Math.min(8,Math.max(2,ms.length))]?'建議值':'建議 '+(REC[Math.min(8,Math.max(2,ms.length))])+' 顆';
   ['pubBtn','dMinus','dPlus','startBtn','nMinus','nPlus'].forEach(i=>$(i).disabled=!host);
@@ -412,9 +418,9 @@ function applyRoll(s,dev){
 const DELAY={shown:3600,end:2600,fshown:4200};
 function advance(s){
   if(s.phase==='shown'){
-    if((!needL(s)&&!needR(s))||s.pl.every(q=>q.dice===0))s.phase='end';
+    if((!needL(s)&&!needR(s))||s.pl.every(q=>q.dice===0)){s.phase='end';if(!needL(s)&&!needR(s))s.fin1=s.turn}
     else{let t=s.turn;for(let k=0;k<s.pl.length;k++){t=(t+1)%s.pl.length;if(s.pl[t].dice>0)break}s.turn=t;s.phase='ready'}}
-  else if(s.phase==='end'){s.queue=s.pl.map((p,i)=>p.dice>0?i:-1).filter(i=>i>=0);if(s.queue.length){s.turn=s.queue.shift();s.phase='fready'}else s.phase='over'}
+  else if(s.phase==='end'){s.queue=s.pl.map((p,i)=>p.dice>0&&i!==s.fin1?i:-1).filter(i=>i>=0);if(s.queue.length){s.turn=s.queue.shift();s.phase='fready'}else s.phase='over'}
   else if(s.phase==='fshown'){if(s.queue.length){s.turn=s.queue.shift();s.phase='fready'}else s.phase='over'}
   else return false;
   s.seq++;s.at=now();return true;
@@ -457,7 +463,7 @@ function renderBoard(fresh=[]){
     if(mine){const who=mineN()>1?'換 '+nm+' ':'換你';say(fin?'最後一把！'+who+'甩':who+'甩！',(motionOn?'拿起手機用力甩，停下來就開盅':'按住骰盅左右甩幾下，放開就開盅')+(fin?'，開出幾點喝幾杯 🍻':''),fin?'drink':'good');
       if(lastBuzz!==s.seq){lastBuzz=s.seq;buzz([80,60,80])}}
     else say((fin?'最後一把：':'輪到 ')+nm,!online(cur.dev)?'🤖 他斷線了，電腦幫他甩…':fin?'把剩下的骰子甩出來，開出幾點喝幾杯':'等他甩骰子…');
-  }else if(s.phase==='end')say('兩排都到底了！','剩骰子的人準備最後甩一把','good');
+  }else if(s.phase==='end')say('兩排都到底了！',(s.fin1!=null&&s.pl[s.fin1]?esc(s.pl[s.fin1].name)+' 補上最後一顆，免喝 🎉｜':'')+'其他剩骰子的人準備最後甩一把','good');
 }
 let lastBuzz=0;
 function scatter(r){const cells=[];for(let row=0;row<2;row++)for(let c=0;c<6;c++)cells.push([c,row]);cells.sort(()=>Math.random()-.5);
@@ -483,10 +489,10 @@ function keepMsg(fresh=[]){if(!R.st||R.st.phase==='over'){onRoom();return}const 
   const ph=R.st.phase;if(ph==='shown'||ph==='fshown'){$('msg').innerHTML=k;$('msg').className=c}scheduleTimed()}
 function othersShake(){if(!isMyTurn()&&!busy){$('cup').classList.remove('idle');$('cup').classList.add('shake');tick(3)}}
 function renderResult(){
-  const rows=R.st.pl.map(p=>{const f=p.fin||{r:[],s:0};return{...p,r:f.r||[],s:f.s||0}}).sort((a,b)=>b.s-a.s);
+  const rows=R.st.pl.map((p,i)=>{const f=p.fin||{r:[],s:0};return{...p,r:f.r||[],s:f.s||0,last:i===R.st.fin1}}).sort((a,b)=>b.s-a.s);
   $('resList').innerHTML=rows.map((p,k)=>`<div class="it"><b>${k===0&&p.s>0?'👑 ':''}${esc(p.name)}${meTag(p)}</b><div class="tot">${p.s} 杯</div>
     ${p.r.length?`<div class="dd">${p.r.map((v,i)=>die(v,'',`animation-delay:${i*80}ms`)).join('')}</div>`:''}
-    <div class="why">遊戲中已喝 ${p.cups||0} 杯｜${p.r.length?`剩 ${p.r.length} 顆開出 ${p.s} 點`:'骰子已出完，不用喝'}</div></div>`).join('');
+    <div class="why">遊戲中已喝 ${p.cups||0} 杯｜${p.last?(p.dice?`補上最後一顆，剩 ${p.dice} 顆也免喝 🎉`:'補上最後一顆，免喝 🎉'):p.r.length?`剩 ${p.r.length} 顆開出 ${p.s} 點`:'骰子已出完，不用喝'}</div></div>`).join('');
   $('leaveResBtn').classList.toggle('hide',local);
 }
 $('backRoomBtn').onclick=()=>txn(r=>{if(!r.st||r.st.phase!=='over')return;r.st=null;return r});
@@ -529,7 +535,7 @@ $('helpBtn').onclick=()=>{const c=R.st&&R.st.pl[R.st.turn];if(c&&!online(c.dev))
 
 
 let leaving=false;
-const shareUrl=()=>location.origin+location.pathname+'?room='+code;
+const shareUrl=()=>location.origin+location.pathname+'?room='+code+'&openExternalBrowser=1';
 $('createBtn').onclick=()=>{enableMotion();createRoom()};
 $('localBtn').onclick=()=>{enableMotion();startLocal()};
 $('joinBtn').onclick=()=>{myName();enableMotion();if(!db){toast('連不上網路');return}joinRoom(inviteCode)};
