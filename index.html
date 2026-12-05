@@ -326,7 +326,7 @@ function render(){
   if(!busy)renderBoard();
 }
 function renderLobby(){
-  ['codeBox','whoBox'].forEach(i=>$(i).classList.toggle('hide',local));$('localBox').classList.toggle('hide',!local);$('lobbyTitle').innerHTML=local?'一支手機<b>輪流玩</b>':'等大家<b>進房</b>';$('startBtn').textContent=local?'開始遊戲':'人到齊了，開始！';$('pubRow').classList.toggle('hide',local);$('pubBtn').textContent=S.pub?'🔓 公開':'🔒 只限邀請';$('pubHint').textContent=S.pub?'陌生人可以用「隨機加入」進來':'只有收到你連結的人能進';
+  ['codeBox','whoBox'].forEach(i=>$(i).classList.toggle('hide',local));$('localBox').classList.toggle('hide',!local);$('lobbyTitle').innerHTML=local?'一支手機<b>輪流玩</b>':'等大家<b>進房</b>';$('startBtn').textContent=local?'開始遊戲':'人到齊了，開始！';$('pubRow').classList.toggle('hide',local);$('pubBtn').textContent=S.pub?'🌐 公開':'🔒 只限邀請';$('pubHint').textContent=S.pub?'陌生人可以用「隨機加入」進來':'只有收到你連結的人能進';
   if(local){$('nOut').textContent=S.pl.length;if(+$('names').dataset.n!==S.pl.length){$('names').dataset.n=S.pl.length;$('names').innerHTML=S.pl.map((p,i)=>`<input id="nm${i}" maxlength="8" value="${esc(p.name)}" aria-label="玩家${i+1}名字">`).join('')}}
   $('codeOut').textContent=roomCode;
   $('whoList').innerHTML=S.pl.map(p=>`<span class="${p.dev===myId?'me':''} ${p.on?'':'off'}">${esc(p.name)}${p.id===S.pl[0].id?' 👑':''}${p.dev===myId&&p.id!==myId?` <a data-rm="${esc(p.id)}" style="cursor:pointer;padding:0 4px">✕</a>`:''}</span>`).join('');
