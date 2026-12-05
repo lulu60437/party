@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d4f3b">
-<title>骰子接龍｜連線版</title>
-<meta property="og:title" content="骰子接龍 🎲 快來一起玩">
-<meta property="og:description" content="點連結進房間，用自己的手機甩骰子">
+<title>過年遊戲大廳</title>
+<meta property="og:title" content="過年遊戲大廳 🧧 快來一起玩">
+<meta property="og:description" content="點連結進房間，用自己的手機一起玩">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -14,36 +14,50 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#167257 0%,var(--felt) 45%,var(--felt2) 100%);overflow-x:clip;user-select:none;-webkit-user-select:none}
 .wrap{max-width:520px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom))}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;color:inherit}
 button:disabled{opacity:.45}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hide{display:none!important}
 h1{font-size:34px;line-height:1.05;margin:6px 0 4px;font-weight:900}h1 b{color:var(--gold)}
+h2{font-size:18px;margin:0 0 8px}
 .sub{color:var(--mute);margin:0 0 14px;font-size:14px}
 .card{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;margin-bottom:12px}
 .big{width:100%;margin-top:12px;background:var(--red);color:#fff;font-size:20px;font-weight:900;box-shadow:0 6px 0 #8f1324}
 .big:active{transform:translateY(3px);box-shadow:0 3px 0 #8f1324}
-.ghost{background:#ffffff14;color:var(--ink);padding:0 16px;margin-top:8px;font-weight:700;flex:1}
-.gold{background:var(--gold);color:#1b1b1f;box-shadow:0 6px 0 #a8801f}
-.bar{display:flex;gap:8px}
-input.t{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid #ffffff26;background:#00000030;color:var(--ink);user-select:text}
+.big.gold{background:var(--gold);color:#1b1b1f;box-shadow:0 6px 0 #a8801f}
+.ghost{background:#ffffff14;padding:0 16px;margin-top:8px;font-weight:700;flex:1}
+.mini{min-height:34px;padding:0 12px;font-size:14px;margin:0;flex:none}
+.bar{display:flex;gap:8px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.top b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input.t{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:1px solid #ffffff26;background:#00000030;color:var(--ink);user-select:text}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
 .row small{display:block;color:var(--mute);font-size:13px}
 .step{display:flex;align-items:center;gap:8px}
-.step button{width:48px;background:#ffffff1a;color:var(--ink);font-size:22px;font-weight:700}
+.step button{width:48px;background:#ffffff1a;font-size:22px;font-weight:700}
 .step output{min-width:2ch;text-align:center;font-size:22px;font-weight:900}
-.code{font-size:44px;font-weight:900;letter-spacing:.12em;color:var(--gold);text-align:center;line-height:1.1}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.who span{background:#ffffff14;border-radius:99px;padding:6px 12px;font-weight:700}
-.who span.me{background:#f2c14e33;color:var(--gold)}
-.who span.off{opacity:.45}
+.code{font-size:40px;font-weight:900;letter-spacing:.12em;color:var(--gold);text-align:center;line-height:1.1}
+.who{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.mem{display:flex;align-items:center;gap:8px;background:#ffffff10;border-radius:12px;padding:8px 10px;font-weight:700}
+.mem.me{background:#f2c14e26}.mem.off{opacity:.45}
+.mem .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem .tag{font-size:12px;color:var(--mute);font-weight:500}
+.rooms{display:flex;flex-direction:column;gap:8px}
+.rm{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#ffffff12;padding:10px 14px;margin:0}
+.rm small{display:block;color:var(--mute);font-weight:500}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gm{background:#ffffff10;border:2px solid transparent;border-radius:14px;padding:10px;text-align:left;margin:0}
+.gm.on{border-color:var(--gold);background:#f2c14e1f}
+.gm b{display:block;font-size:16px}.gm small{color:var(--mute);font-size:12px}
+.gm:disabled{opacity:.5}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .rules{font-size:14px;color:var(--mute)}
 .rules summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:44px;display:flex;align-items:center}
 .rules ol{padding-left:1.3em;margin:4px 0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ivory);color:#1b1b1f;font-weight:700;padding:10px 18px;border-radius:99px;box-shadow:0 6px 20px #0008;z-index:9;transition:opacity .3s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ivory);color:#1b1b1f;font-weight:700;padding:10px 18px;border-radius:99px;box-shadow:0 6px 20px #0008;z-index:9;max-width:90vw;text-align:center}
+.sheet{position:fixed;inset:0;background:#000a;z-index:8;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#0f3d30;width:min(520px,100%);border-radius:20px 20px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-
 .players{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
 .pl{flex:none;min-width:92px;padding:7px 10px;border-radius:14px;background:#00000033;border:2px solid transparent;font-size:13px;transition:transform .25s}
 .pl.on{border-color:var(--gold);background:#f2c14e22;transform:translateY(-2px)}
@@ -101,68 +115,68 @@ input.t{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:1
 .res .dd .die{width:40px;height:40px;padding:6px;animation:drop .5s cubic-bezier(.3,1.6,.5,1) both}
 .res .dd .die i{width:7px;height:7px}
 .res .why{grid-column:1/-1;color:var(--mute);font-size:13px}
-.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.rm{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;text-align:left}
-.names input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #ffffff26;background:#00000030;color:var(--ink);user-select:text}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- 首頁：開房 / 加入 -->
+<!-- 主大廳 -->
 <section id="home">
-  <h1>骰子<b>接龍</b></h1>
-  <p class="sub">每個人用自己的手機甩骰子，點連結就能進房間。</p>
+  <h1>過年遊戲<b>大廳</b></h1>
+  <p class="sub">開房或加入朋友的房間，房主選遊戲，大家用自己的手機一起玩。</p>
   <div class="card">
     <label for="myName" style="font-weight:700">你的名字</label>
     <input class="t" id="myName" maxlength="8" placeholder="例如：炫" style="margin-top:6px">
-    <button class="big" id="joinBtn">進入房間</button>
-    <button class="big" id="hostBtn">開連線房間（每人用自己手機）</button>
-    <button class="big gold" id="localBtn">一支手機輪流玩</button>
-    <button class="ghost" id="randBtn" style="width:100%;margin-top:12px">🎲 隨機加入公開房間</button>
-    <div id="roomList"></div>
-    <p class="sub" id="homeNote" style="margin:10px 0 0"></p>
+    <div id="inviteBox" class="hide">
+      <p class="sub" id="inviteNote" style="margin:10px 0 0"></p>
+      <button class="big" id="joinBtn">進入房間</button>
+    </div>
+    <div id="createBox">
+      <button class="big" id="createBtn">開新房間</button>
+      <button class="big gold" id="localBtn">一支手機輪流玩（不用網路）</button>
+    </div>
   </div>
-  <details class="rules card"><summary>玩法說明</summary><ol>
-    <li>檯面一開始是空的，只能先接 1 或 6。</li>
-    <li>倒序那排接 6→5→4→3→2→1；正序那排接 1→2→3→4→5→6。</li>
-    <li>輪到你就甩手機，或按住骰盅左右甩幾下再放開，能接的骰子會自動放上檯面。</li>
-    <li>一顆都接不上：喝一杯。骰子先出完的人就安全了。</li>
-    <li>兩排都接到底就結束，還有骰子的人最後再甩一把，開出幾點就喝幾杯。</li>
-  </ol></details>
+  <div class="card" id="lobbyCard">
+    <div class="top"><h2 style="margin:0">公開房間 <span id="roomCount" class="tag" style="color:var(--mute);font-size:14px"></span></h2><button class="ghost mini" id="refreshBtn">重新整理</button></div>
+    <div class="rooms" id="roomList"><p class="sub" style="margin:6px 0 0">讀取中…</p></div>
+    <p class="sub" style="margin:10px 0 0">上鎖的房間不會出現在這裡，要收到房主的連結才能進。</p>
+  </div>
 </section>
 
-<!-- 等待室 -->
-<section id="lobby" class="hide">
-  <h1 id="lobbyTitle">等大家<b>進房</b></h1>
+<!-- 房間（等待、選遊戲） -->
+<section id="room" class="hide">
+  <div class="top"><b id="roomTitle">房間</b><button class="ghost mini" id="leaveRoomBtn">離開房間</button></div>
   <div class="card" id="codeBox">
     <div class="sub" style="margin:0;text-align:center">房間號碼</div>
     <div class="code" id="codeOut">----</div>
     <div class="bar"><button class="ghost" id="lineBtn">傳到 LINE</button><button class="ghost" id="copyBtn">複製連結</button></div>
   </div>
-  <div class="card" id="whoBox">
-    <b>已經進來的人</b>
-    <div class="who" id="whoList"></div>
-    <div class="bar" style="margin-top:10px"><input class="t" id="addName" maxlength="8" placeholder="沒手機的朋友名字" style="flex:1;font-size:16px;padding:10px 12px"><button class="ghost" id="addBtn" style="flex:none;margin:0">＋加入</button></div>
-    <small class="sub" style="display:block;margin:6px 0 0">朋友沒手機？把他加在你這支手機，輪到他時用你的手機甩。</small>
+  <div class="card" id="memBox">
+    <h2>房間裡的人 <span id="memCount" style="color:var(--mute);font-size:14px"></span></h2>
+    <div class="who" id="memList"></div>
+    <div class="bar" style="margin-top:10px"><input class="t" id="addName" maxlength="8" placeholder="沒手機的朋友名字"><button class="ghost mini" id="addBtn" style="min-height:44px">＋加入</button></div>
+    <small class="sub" style="display:block;margin:6px 0 0">朋友沒手機？把他加在你這支手機，輪到他時用你的手機玩。</small>
   </div>
-  <div class="card hide" id="localBox">
+  <div class="card" id="localBox">
     <div class="row"><span>玩家人數</span><div class="step"><button id="nMinus" aria-label="減少人數">−</button><output id="nOut">4</output><button id="nPlus" aria-label="增加人數">＋</button></div></div>
     <div class="names" id="names"></div>
   </div>
-  <div class="card" id="hostBox">
-    <div class="row" id="pubRow"><span>誰能進來<small id="pubHint">只有收到你連結的人能進</small></span><button class="ghost" id="pubBtn" style="flex:none;margin:0">🔒 只限邀請</button></div>
-    <div class="row"><span>每人骰子<small id="dHint"></small></span><div class="step"><button id="dMinus" aria-label="減少骰子">−</button><output id="dOut">4</output><button id="dPlus" aria-label="增加骰子">＋</button></div></div>
-    <button class="big" id="startBtn">人到齊了，開始！</button>
+  <div class="card">
+    <h2>選遊戲 <span id="gameWho" style="color:var(--mute);font-size:13px;font-weight:500"></span></h2>
+    <div class="games" id="gameList"></div>
   </div>
-  <p class="sub" id="lobbyNote" style="text-align:center"></p>
+  <div class="card" id="setBox">
+    <div class="row" id="pubRow"><span>誰能進來<small id="pubHint"></small></span><button class="ghost mini" id="pubBtn" style="min-height:44px"></button></div>
+    <div class="row"><span>每人骰子<small id="dHint"></small></span><div class="step"><button id="dMinus" aria-label="減少骰子">−</button><output id="dOut">4</output><button id="dPlus" aria-label="增加骰子">＋</button></div></div>
+    <button class="big" id="startBtn">開始遊戲</button>
+  </div>
+  <p class="sub" id="roomNote" style="text-align:center"></p>
   <button class="ghost" id="motionBtn" style="width:100%">開啟「甩手機」功能</button>
-  <button class="ghost" id="backBtn" style="width:100%">回首頁</button>
 </section>
 
-<!-- 遊戲 -->
+<!-- 骰子接龍 -->
 <section id="game" class="hide">
-  <div class="bar" style="justify-content:flex-end"><button class="ghost" id="leaveBtn" style="flex:none;min-height:36px;margin:0 0 6px;padding:0 14px">離開回首頁</button></div>
+  <div class="top"><b id="gameTitle">🎲 骰子接龍</b><button class="ghost mini" id="leaveGameBtn">離開</button></div>
   <div class="players" id="players"></div>
   <div class="road" aria-label="接龍進度">
     <div class="line"></div><div class="fill" id="fill"></div><div class="flag">🏁</div>
@@ -177,7 +191,7 @@ input.t{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:1
   </div>
   <div class="track"><h3><span>倒序 6→1</span><span id="lState"></span></h3><div class="slots" id="lSlots"></div></div>
   <div class="track"><h3><span>正序 1→6</span><span id="rState"></span></h3><div class="slots" id="rSlots"></div></div>
-  <div class="stage" id="stage">
+  <div class="stage">
     <div class="plate"></div>
     <div class="rolled" id="rolled"></div>
     <div class="hint" id="hint"></div>
@@ -194,199 +208,284 @@ input.t{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:1
   </div>
   <div class="msg" id="msg"></div>
   <button class="ghost hide" id="helpBtn" style="width:100%">他斷線了，幫他甩</button>
+  <p class="sub hide" id="watchNote" style="text-align:center">你這局在旁邊看，下一局就能加入</p>
 </section>
 
 <!-- 結算 -->
 <section id="result" class="hide res">
   <h1>結算 🍻</h1>
   <div class="card" id="resList"></div>
-  <button class="big" id="againBtn">再來一局</button>
-  <button class="ghost" id="homeBtn" style="width:100%">回首頁</button>
-  <p class="sub" id="resNote" style="text-align:center"></p>
+  <button class="big" id="backRoomBtn">回到房間</button>
+  <button class="ghost" id="leaveResBtn" style="width:100%">離開房間</button>
 </section>
 
 </div>
 <div class="toast hide" id="toast"></div>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<div class="sheet hide" id="sheet"><div id="sheetBody"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
-const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
-const die=(n,cls='',st='')=>`<div class="die ${n===1||n===4?'r':''} ${cls}" style="${st}">${[...Array(9)].map((_,i)=>PIPS[n].includes(i)?'<i></i>':'<span></span>').join('')}</div>`;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const d6=()=>1+Math.floor(Math.random()*6);
-const REC={2:7,3:5,4:4,5:3,6:3,7:2,8:2};
-const PREFIX='dicechain-xuan-';
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let myId=store.get('dcId','');if(!myId){myId=Math.random().toString(36).slice(2,10);store.set('dcId',myId)}
+let myId=store.get('dcId','');if(!myId){myId='d'+Math.random().toString(36).slice(2,10);store.set('dcId',myId)}
 $('myName').value=store.get('dcName','');
+const myName=()=>{const n=$('myName').value.trim().slice(0,8)||'玩家';store.set('dcName',n);return n};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),2400)}
+function show(id){['home','room','game','result'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
+
+
+const GAMES={
+  dice:{name:'骰子接龍',emoji:'🎲',desc:'接龍接不上就喝',min:2,max:8},
+  soon:{name:'更多遊戲',emoji:'🧧',desc:'敬請期待',soon:true}
+};
+const REC={2:7,3:5,4:4,5:3,6:3,7:2,8:2};
+
+
+let db=null,offset=0;
+try{firebase.initializeApp({databaseURL:'https://xuan-party-games-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'xuan-party-games'});db=firebase.database();
+  db.ref('.info/serverTimeOffset').on('value',s=>offset=s.val()||0)}catch(e){console.warn(e)}
+const now=()=>Date.now()+offset;
+
+let local=false,code='',roomRef=null,R=null,lastSig='';
 const params=new URLSearchParams(location.search);
-let roomCode=(params.get('room')||'').replace(/\D/g,'').slice(0,4);
-let local=false,isHost=false,peer=null,conns=[],hostConn=null,S=null,shownSeq=0,busy=false;
-function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hide'),2200)}
-function show(id){['home','lobby','game','result'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
-if(roomCode){$('hostBtn').classList.add('hide');$('localBtn').classList.add('hide');$('homeNote').textContent='你被邀請進入房間 '+roomCode+'，輸入名字就能進去。'}
-else{$('joinBtn').classList.add('hide');$('homeNote').textContent='連線房間裡，沒手機的朋友也能加在別人的手機上一起玩。'}
-const myName=()=>{const n=$('myName').value.trim()||'玩家';store.set('dcName',n);return n};
+const inviteCode=(params.get('room')||'').replace(/\D/g,'').slice(0,4);
+
+function norm(r){
+  if(!r)return r;r.members=r.members||{};r.devs=r.devs||{};
+  const s=r.st;if(s){s.L=s.L||[];s.R=s.R||[];s.queue=s.queue||[];s.pl=s.pl||[];s.pl.forEach(p=>{if(p.fin){p.fin.r=p.fin.r||[]}});
+    if(s.last){s.last.r=s.last.r||[];s.last.used=s.last.used||[];s.last.fresh=s.last.fresh||[]}}
+  return r;
+}
+const members=()=>Object.entries(R.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.j||0)-(b.j||0));
+const online=dev=>local||!!R.devs[dev];
+const isHost=()=>local||R.host===myId;
+const clone=o=>JSON.parse(JSON.stringify(o));
+function txn(fn){
+  if(local){const r=fn(norm(clone(R)));if(r!==undefined){R=norm(r);onRoom()}return Promise.resolve()}
+  return roomRef.transaction(r=>{if(r===null)return null;const out=fn(norm(r));if(out===undefined)return;out.upd=now();return out}).catch(e=>toast('同步失敗，請再試一次'));
+}
 
 
-function hostRoom(){
-  isHost=true;roomCode=String(1000+Math.floor(Math.random()*9000));
-  peer=new Peer(PREFIX+roomCode);
-  peer.on('open',()=>{history.replaceState(null,'','?room='+roomCode);
-    S={phase:'lobby',d:REC[2],custom:false,pl:[{id:myId,dev:myId,name:myName(),dice:0,cups:0,on:true}],L:[],R:[],turn:0,last:null,queue:[],seq:0};
-    update()});
-  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();hostRoom()}else toast('連線出問題：'+e.type)});
-  peer.on('connection',c=>{c.on('data',m=>onHostMsg(c,m));c.on('close',()=>{conns=conns.filter(x=>x!==c);if(S){S.pl.forEach(p=>{if((p.dev||p.id)===c.pid)p.on=false});update()}})});
+function listRooms(){
+  if(!db){$('roomList').innerHTML='<p class="sub" style="margin:6px 0 0">連不上網路，可以先用「一支手機輪流玩」。</p>';return}
+  db.ref('rooms').orderByChild('upd').limitToLast(40).once('value').then(snap=>{
+    const out=[],t=now();
+    snap.forEach(c=>{const r=c.val()||{};const devs=Object.keys(r.devs||{});
+      if(!devs.length&&t-(r.upd||0)>3*3600e3){c.ref.remove().catch(()=>{});return}
+      if(r.pub&&devs.length)out.push({code:c.key,...r})});
+    out.reverse();$('roomCount').textContent=out.length?`（${out.length} 間）`:'';
+    $('roomList').innerHTML=out.length?out.map(r=>{const n=Object.keys(r.members||{}).length,g=GAMES[r.game]||GAMES.dice;
+      return `<button class="rm" data-code="${esc(r.code)}"><span><b>${esc(r.name)}</b><small>${g.emoji} ${esc(g.name)}｜${r.st?'遊戲中':'等人中'}</small></span><span>${n} 人 ›</span></button>`}).join('')
+      :'<p class="sub" style="margin:6px 0 0">現在沒有公開房間，開一間吧！</p>';
+  }).catch(()=>{$('roomList').innerHTML='<p class="sub" style="margin:6px 0 0">讀不到房間，等一下再重新整理。</p>'});
 }
-function joinRoom(){
-  isHost=false;peer=new Peer();$('lobbyNote').textContent='連線中…';show('lobby');$('hostBox').classList.add('hide');$('codeOut').textContent=roomCode;
-  peer.on('open',()=>{hostConn=peer.connect(PREFIX+roomCode,{reliable:true});
-    hostConn.on('open',()=>{hostConn.send({t:'hello',id:myId,name:myName()});$('lobbyNote').textContent='等房主開始…'});
-    hostConn.on('data',onClientMsg);
-    hostConn.on('close',()=>{toast('跟房主斷線了，重新整理再進一次');$('lobbyNote').textContent='跟房主斷線了，請重新整理頁面'})});
-  peer.on('error',e=>{if(e.type==='peer-unavailable'){$('lobbyNote').textContent='找不到這個房間，請房主重開一個再傳連結';toast('找不到房間 '+roomCode)}else toast('連線出問題：'+e.type)});
+$('roomList').onclick=e=>{const b=e.target.closest('[data-code]');if(b){myName();enableMotion();joinRoom(b.dataset.code)}};
+$('refreshBtn').onclick=listRooms;
+
+async function createRoom(){
+  if(!db){toast('連不上網路');return}
+  const nm=myName();let tries=0;
+  while(tries++<8){const c=String(1000+Math.floor(Math.random()*9000));
+    const res=await db.ref('rooms/'+c).transaction(r=>{if(r)return;return{name:nm+' 的房間',host:myId,pub:false,game:'dice',d:REC[2],dcustom:false,created:now(),upd:now(),members:{[myId]:{name:nm,dev:myId,j:now()}}}});
+    if(res.committed){joinRoom(c,true);return}}
+  toast('開房失敗，請再試一次');
 }
-function onHostMsg(c,m){
-  if(m.t==='hello'){c.pid=m.id;conns=conns.filter(x=>x.pid!==m.id||x===c);conns.push(c);
-    let p=S.pl.find(p=>p.id===m.id);
-    if(p){S.pl.forEach(q=>{if(q.dev===m.id)q.on=true});p.name=String(m.name).slice(0,8)}
-    else if(S.phase==='lobby'&&S.pl.length<8){S.pl.push({id:m.id,dev:m.id,name:String(m.name).slice(0,8),dice:0,cups:0,on:true});if(!S.custom)S.d=REC[S.pl.length]}
-    else{c.send({t:'full'});return}
-    update();toast(String(m.name).slice(0,8)+' 進來了')}
-  else if(m.t==='roll')doRoll(m.id);
-  else if(m.t==='addLocal')addLocal(m.id,m.name);
-  else if(m.t==='rmLocal')rmLocal(m.id,m.pid);
-  else if(m.t==='shaking'){if(S.pl[S.turn]&&S.pl[S.turn].dev===m.id)send({t:'shaking'},true)}
+function joinRoom(c,created){
+  code=c;local=false;roomRef=db.ref('rooms/'+c);
+  const devRef=roomRef.child('devs/'+myId);
+  db.ref('.info/connected').on('value',s=>{if(s.val()&&code===c){devRef.onDisconnect().remove();devRef.set({on:true,t:now()})}});
+  roomRef.on('value',snap=>{const r=snap.val();if(!r){if(code===c){toast('房間已經關閉');goHome()}return}R=norm(r);
+    if(!R.members[myId]&&!leaving)roomRef.child('members/'+myId).set({name:myName(),dev:myId,j:now()});
+    onRoom()});
+  history.replaceState(null,'','?room='+c);
+  if(created)toast('房間開好了，把連結傳給朋友吧');
 }
-function onClientMsg(m){
-  if(m.t==='state'){S=m.s;render()}
-  else if(m.t==='shaking')othersShake();
-  else if(m.t==='full'){$('lobbyNote').textContent='遊戲已經開始了，等下一局再進來';toast('遊戲進行中，進不去')}
+function startLocal(){
+  local=true;code='';let names=[];try{names=JSON.parse(store.get('dcLocal','[]'))}catch(e){}
+  if(names.length<2)names=['玩家1','玩家2','玩家3','玩家4'];
+  const m={};names.forEach((n,i)=>m['p'+i]={name:n,dev:myId,j:i});
+  R=norm({name:'一支手機輪流玩',host:myId,pub:false,game:'dice',d:REC[names.length]||3,dcustom:false,members:m,devs:{}});onRoom();
 }
-function send(m,toAll){if(isHost){conns.forEach(c=>{try{c.send(m)}catch(e){}});if(m.t==='shaking')othersShake()}else if(hostConn&&hostConn.open)hostConn.send(m)}
-function update(){S.seqState=(S.seqState||0)+1;send({t:'state',s:S},true);render()}
+function goHome(){leaving=true;location.href=location.pathname}
+function leaveRoom(){
+  leaving=true;if(local||!roomRef){goHome();return}
+  const others=Object.keys(R.devs).filter(d=>d!==myId);
+  txn(r=>{
+    if(r.host===myId)r.host=others.length?others[Math.floor(Math.random()*others.length)]:r.host;
+    if(!r.st)Object.keys(r.members).forEach(k=>{if(r.members[k].dev===myId)delete r.members[k]});
+    delete r.devs[myId];return r}).then(()=>{roomRef.child('devs/'+myId).remove().finally(goHome)});
+}
+
+
+let hostGone=0;
+setInterval(()=>{
+  if(local||!R||!roomRef)return;const devs=Object.keys(R.devs);
+  if(devs.length&&!R.devs[R.host]){if(!hostGone)hostGone=Date.now();
+    if(Date.now()-hostGone>4000&&R.devs[myId]){hostGone=Date.now()+4000;
+      txn(r=>{const ds=Object.keys(r.devs);if(r.devs[r.host]||!ds.length)return;r.host=ds[Math.floor(Math.random()*ds.length)];return r})}}
+  else hostGone=0;
+  scheduleTimed();
+},1500);
+
+
+let shownSeq=0,busy=false,lastHost='',seenGame=false;
+function onRoom(){
+  if(!R)return;
+  if(!local&&lastHost&&lastHost!==R.host&&R.host===myId)toast('你現在是房主了 👑');
+  lastHost=R.host;
+  const s=R.st;
+  if(!s){seenGame=false;show('room');renderRoom();return}
+  if(s.phase==='over'){show('result');renderResult();return}
+  show('game');
+  if(!seenGame){seenGame=true;shownSeq=s.last?s.last.seq:0;busy=false;renderBoard();scheduleTimed();return}
+  if(s.last&&s.last.seq!==shownSeq){shownSeq=s.last.seq;playRoll(s.last);return}
+  if(!busy)renderBoard();
+  scheduleTimed();
+  if(R.shake&&R.shake.dev!==myId&&R.shake.t>now()-2500&&R.shake.t!==lastShakeT){lastShakeT=R.shake.t;othersShake()}
+}
+let lastShakeT=0;
+
+
+function renderRoom(){
+  const ms=members(),host=isHost();
+  $('roomTitle').textContent=R.name;
+  $('codeBox').classList.toggle('hide',local);$('memBox').classList.toggle('hide',local);$('localBox').classList.toggle('hide',!local);
+  $('pubRow').classList.toggle('hide',local);$('motionBtn').classList.toggle('hide',motionOn);
+  $('codeOut').textContent=code;$('memCount').textContent=`（${ms.length} 人）`;
+  if(!local){
+    $('memList').innerHTML=ms.map(m=>{const me=m.dev===myId,hostDev=m.dev===R.host;
+      return `<div class="mem ${me?'me':''} ${online(m.dev)?'':'off'}"><span class="n">${hostDev&&m.id===m.dev?'👑 ':''}${esc(m.name)}${me&&m.id===myId?'（你）':''}${m.id!==m.dev?' <span class="tag">共用手機</span>':''}</span>
+        ${host&&!me&&m.id===m.dev&&online(m.dev)?`<button class="ghost mini" data-host="${esc(m.dev)}">交給他當房主</button>`:''}
+        ${(me&&m.id!==myId)||(host&&!me&&!online(m.dev))?`<button class="ghost mini" data-rm="${esc(m.id)}">移除</button>`:''}</div>`}).join('');
+  }else{
+    $('nOut').textContent=ms.length;
+    if(+$('names').dataset.n!==ms.length){$('names').dataset.n=ms.length;$('names').innerHTML=ms.map((m,i)=>`<input class="t" data-pid="${esc(m.id)}" maxlength="8" value="${esc(m.name)}" aria-label="玩家${i+1}名字">`).join('')}
+  }
+  $('gameList').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="gm ${R.game===k?'on':''}" data-game="${k}" ${g.soon||!host?'disabled':''}><b>${g.emoji} ${esc(g.name)}</b><small>${esc(g.desc)}</small></button>`).join('');
+  $('gameWho').textContent=host?'（你可以切換）':'（房主決定）';
+  $('pubBtn').textContent=R.pub?'🌐 公開':'🔒 只限邀請';$('pubHint').textContent=R.pub?'大廳看得到，誰都能進來':'只有收到你連結的人能進';
+  $('dOut').textContent=R.d;$('dHint').textContent=R.d===REC[Math.min(8,Math.max(2,ms.length))]?'建議值':'建議 '+(REC[Math.min(8,Math.max(2,ms.length))])+' 顆';
+  ['pubBtn','dMinus','dPlus','startBtn','nMinus','nPlus'].forEach(i=>$(i).disabled=!host);
+  $('startBtn').classList.toggle('hide',!host);
+  $('roomNote').textContent=host?(ms.length<2?'至少要 2 個人才能開始，把連結傳給朋友吧':''):'等房主選遊戲、按開始…';
+}
+const setRec=r=>{if(!r.dcustom){const n=Object.keys(r.members).length;r.d=REC[Math.min(8,Math.max(2,n))]}};
+$('memList').onclick=e=>{const h=e.target.closest('[data-host]'),rm=e.target.closest('[data-rm]');
+  if(h)txn(r=>{if(r.host!==myId)return;r.host=h.dataset.host;return r}).then(()=>toast('已經交給他當房主'));
+  if(rm)txn(r=>{const m=r.members[rm.dataset.rm];if(!m||r.st)return;if(m.dev!==myId&&r.host!==myId)return;delete r.members[rm.dataset.rm];setRec(r);return r})};
+$('addBtn').onclick=()=>{const n=$('addName').value.trim().slice(0,8);if(!n){$('addName').focus();return}$('addName').value='';
+  txn(r=>{if(Object.keys(r.members).length>=8)return;r.members[myId+'-'+Math.random().toString(36).slice(2,6)]={name:n,dev:myId,j:now()};setRec(r);return r})};
+function readNames(r){document.querySelectorAll('#names input').forEach(el=>{const m=r.members[el.dataset.pid];if(m)m.name=el.value.trim().slice(0,8)||m.name});store.set('dcLocal',JSON.stringify(Object.values(r.members).sort((a,b)=>a.j-b.j).map(m=>m.name)))}
+function setCount(n){txn(r=>{readNames(r);const ks=Object.keys(r.members).sort((a,b)=>r.members[a].j-r.members[b].j);n=Math.max(2,Math.min(8,n));
+  while(ks.length<n){const k='p'+Math.random().toString(36).slice(2,7);r.members[k]={name:'玩家'+(ks.length+1),dev:myId,j:ks.length+Math.random()};ks.push(k)}
+  ks.slice(n).forEach(k=>delete r.members[k]);setRec(r);return r})}
+$('nMinus').onclick=()=>setCount(members().length-1);$('nPlus').onclick=()=>setCount(members().length+1);
+$('gameList').onclick=e=>{const b=e.target.closest('[data-game]');if(b&&!b.disabled)txn(r=>{r.game=b.dataset.game;return r})};
+$('pubBtn').onclick=()=>txn(r=>{r.pub=!r.pub;return r}).then(()=>toast(R.pub?'房間已公開，大廳看得到':'已上鎖，只有收到連結的人能進'));
+$('dMinus').onclick=()=>txn(r=>{r.d=Math.max(2,r.d-1);r.dcustom=true;return r});
+$('dPlus').onclick=()=>txn(r=>{r.d=Math.min(10,r.d+1);r.dcustom=true;return r});
+$('startBtn').onclick=()=>txn(r=>{
+  if(local)readNames(r);const ms=Object.entries(r.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.j||0)-(b.j||0));
+  if(ms.length<2){toast('至少要 2 個人');return}
+  r.st={phase:'ready',pl:ms.map(m=>({id:m.id,name:m.name,dev:m.dev,dice:r.d,cups:0})),L:[],R:[],queue:[],turn:Math.floor(Math.random()*ms.length),seq:1,at:now(),last:null};return r});
 
 
 const needL=s=>s.L.length<6?6-s.L.length:0;
 const needR=s=>s.R.length<6?s.R.length+1:0;
-function startGame(){
-  dropSlot();
-  if(local)readNames();
-  if(S.pl.length<2){toast('至少要 2 個人');return}
-  S.pl.forEach(p=>{p.dice=S.d;p.cups=0;p.fin=null});
-  S.L=[];S.R=[];S.last=null;S.queue=[];S.turn=Math.floor(Math.random()*S.pl.length);S.phase='ready';update();
-}
-function doRoll(pid){
-  const p=S.pl[S.turn];if(!p||p.dev!==pid)return;
-  if(S.phase==='fready'){
-    const r=[...Array(p.dice)].map(d6),s=r.reduce((a,b)=>a+b,0);p.fin={r,s};
-    S.seq++;S.last={seq:S.seq,pi:S.turn,r,used:r.map(()=>false),n:0,final:true,s};S.phase='fshown';update();
-    setTimeout(()=>{S.queue.length?nextFinal():finish()},4200);return}
-  if(S.phase!=='ready')return;
+function applyRoll(s,dev){
+  const p=s.pl[s.turn];if(!p||p.dev!==dev)return false;
+  if(s.phase==='fready'){const r=[...Array(p.dice)].map(d6),sum=r.reduce((a,b)=>a+b,0);p.fin={r,s:sum};
+    s.seq++;s.last={seq:s.seq,pi:s.turn,r,used:r.map(()=>false),n:0,final:true,s:sum};s.phase='fshown';s.at=now();return true}
+  if(s.phase!=='ready')return false;
   const r=[...Array(p.dice)].map(d6),used=r.map(()=>false),fresh=[];let moved=true;
   while(moved){moved=false;for(let i=0;i<r.length;i++){if(used[i])continue;const v=r[i];
-    if(needL(S)&&v===needL(S)){used[i]=true;S.L.push(v);fresh.push('L'+v);moved=true}
-    else if(needR(S)&&v===needR(S)){used[i]=true;S.R.push(v);fresh.push('R'+v);moved=true}}}
-  const n=used.filter(Boolean).length;p.dice-=n;if(!n)p.cups++;
-  S.seq++;S.last={seq:S.seq,pi:S.turn,r,used,n,fresh,left:p.dice};S.phase='shown';update();
-  setTimeout(()=>{
-    if((!needL(S)&&!needR(S))||S.pl.every(q=>q.dice===0)){S.phase='end';update();setTimeout(startFinal,2600)}
-    else nextTurn();
-  },3600);
+    if(needL(s)&&v===needL(s)){used[i]=true;s.L.push(v);fresh.push('L'+v);moved=true}
+    else if(needR(s)&&v===needR(s)){used[i]=true;s.R.push(v);fresh.push('R'+v);moved=true}}}
+  const n=used.filter(Boolean).length;p.dice-=n;if(!n)p.cups=(p.cups||0)+1;
+  s.seq++;s.last={seq:s.seq,pi:s.turn,r,used,n,fresh,left:p.dice};s.phase='shown';s.at=now();return true;
 }
-function nextTurn(){let t=S.turn;for(let k=0;k<S.pl.length;k++){t=(t+1)%S.pl.length;if(S.pl[t].dice>0)break}S.turn=t;S.phase='ready';update()}
-function startFinal(){S.queue=S.pl.map((p,i)=>p.dice>0?i:-1).filter(i=>i>=0);S.queue.length?nextFinal():finish()}
-function nextFinal(){S.turn=S.queue.shift();S.phase='fready';update()}
-function finish(){S.phase='over';update()}
-let slotPeer=null,leaving=false;
-function claimSlot(k=1){if(slotPeer||local||!S||!S.pub||S.phase!=='lobby'||k>12)return;const sp=new Peer(PREFIX+'pub-'+k);sp.on('open',()=>{if(!S.pub||S.phase!=='lobby'){sp.destroy();return}slotPeer=sp});sp.on('error',e=>{if(slotPeer===sp)slotPeer=null;sp.destroy();if(e.type==='unavailable-id')claimSlot(k+1)});sp.on('connection',c=>c.on('open',()=>{c.send({t:'info',code:roomCode,n:S.pl.length,host:S.pl[0].name,open:S.phase==='lobby'&&S.pl.length<8});setTimeout(()=>c.close(),1500)}))}
-function dropSlot(){if(slotPeer){slotPeer.destroy();slotPeer=null}}
-async function findRooms(){const tp=new Peer();await new Promise((r,j)=>{tp.on('open',r);tp.on('error',e=>{if(e.type!=='peer-unavailable')j(e)})});const found=[];
-  await Promise.all([...Array(12)].map((_,i)=>new Promise(res=>{const c=tp.connect(PREFIX+'pub-'+(i+1),{reliable:true});const t=setTimeout(res,4000);c.on('data',m=>{if(m&&m.t==='info'&&m.open)found.push(m);clearTimeout(t);res()})})));
-  tp.destroy();return found}
-const mineN=()=>S.pl.filter(p=>p.dev===myId).length;
-const meTag=p=>p.dev===myId&&mineN()===1?'（你）':'';
-function addLocal(dev,name){if(S.phase!=='lobby'||S.pl.length>=8)return;S.pl.push({id:dev+'-'+Math.random().toString(36).slice(2,6),dev,name:String(name||'朋友').slice(0,8),dice:0,cups:0,on:true});if(!S.custom)S.d=REC[S.pl.length];update()}
-function rmLocal(dev,pid){if(S.phase!=='lobby')return;S.pl=S.pl.filter(p=>!(p.id===pid&&p.dev===dev&&p.id!==dev));if(!S.custom)S.d=REC[S.pl.length]||3;update()}
-function readNames(){S.pl.forEach((p,i)=>{const el=$('nm'+i);if(el)p.name=el.value.trim()||'玩家'+(i+1)});try{localStorage.setItem('dcLocal',JSON.stringify(S.pl.map(p=>p.name)))}catch(e){}}
-function setCount(n){readNames();n=Math.max(2,Math.min(8,n));while(S.pl.length<n)S.pl.push({id:'p'+Math.random().toString(36).slice(2,8),dev:myId,name:'玩家'+(S.pl.length+1),dice:0,cups:0,on:true});S.pl.length=n;if(!S.custom)S.d=REC[n];update()}
-function startLocal(){local=true;isHost=true;let names=[];try{names=JSON.parse(localStorage.getItem('dcLocal')||'[]')}catch(e){}if(names.length<2)names=['玩家1','玩家2','玩家3','玩家4'];S={phase:'lobby',d:REC[names.length]||3,custom:false,pl:names.map((n,i)=>({id:'p'+i,dev:myId,name:n,dice:0,cups:0,on:true})),L:[],R:[],turn:0,last:null,queue:[],seq:0};update()}
+const DELAY={shown:3600,end:2600,fshown:4200};
+function advance(s){
+  if(s.phase==='shown'){
+    if((!needL(s)&&!needR(s))||s.pl.every(q=>q.dice===0))s.phase='end';
+    else{let t=s.turn;for(let k=0;k<s.pl.length;k++){t=(t+1)%s.pl.length;if(s.pl[t].dice>0)break}s.turn=t;s.phase='ready'}}
+  else if(s.phase==='end'){s.queue=s.pl.map((p,i)=>p.dice>0?i:-1).filter(i=>i>=0);if(s.queue.length){s.turn=s.queue.shift();s.phase='fready'}else s.phase='over'}
+  else if(s.phase==='fshown'){if(s.queue.length){s.turn=s.queue.shift();s.phase='fready'}else s.phase='over'}
+  else return false;
+  s.seq++;s.at=now();return true;
+}
+let timedKey='',timedT=null;
+function scheduleTimed(){
+  const s=R&&R.st;if(!s||!DELAY[s.phase]){clearTimeout(timedT);timedKey='';return}
+  const key=s.phase+s.seq;if(key===timedKey)return;timedKey=key;clearTimeout(timedT);
+  const seq=s.seq,wait=Math.max(0,DELAY[s.phase]-(now()-(s.at||now())))+(isHost()?0:600+Math.random()*600);
+  timedT=setTimeout(()=>txn(r=>{if(!r.st||r.st.seq!==seq)return;if(!advance(r.st))return;return r}),wait);
+}
 
 
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const die=(n,cls='',st='')=>`<div class="die ${n===1||n===4?'r':''} ${cls}" style="${st}">${[...Array(9)].map((_,i)=>PIPS[n].includes(i)?'<i></i>':'<span></span>').join('')}</div>`;
 const BUB=[[0,'開始囉！'],[3,'衝呀～'],[6,'過半了！'],[9,'快到底啦～'],[11,'最後一顆！'],[12,'到底了 🎉']];
 function say(big,small,cls=''){$('msg').className='msg '+cls;$('msg').innerHTML=(big?`<strong>${big}</strong>`:'')+`<span>${small}</span>`}
-const isMyTurn=()=>S&&S.pl[S.turn]&&S.pl[S.turn].dev===myId&&(S.phase==='ready'||S.phase==='fready');
-function render(){
-  if(!S)return;
-  if(S.phase==='lobby'){show('lobby');renderLobby();return}
-  if(S.phase==='over'){show('result');renderResult();return}
-  show('game');
-  if(S.last&&S.last.seq!==shownSeq){shownSeq=S.last.seq;playRoll(S.last);return}
-  if(!busy)renderBoard();
-}
-function renderLobby(){
-  ['codeBox','whoBox'].forEach(i=>$(i).classList.toggle('hide',local));$('localBox').classList.toggle('hide',!local);$('lobbyTitle').innerHTML=local?'一支手機<b>輪流玩</b>':'等大家<b>進房</b>';$('startBtn').textContent=local?'開始遊戲':'人到齊了，開始！';$('pubRow').classList.toggle('hide',local);$('pubBtn').textContent=S.pub?'🌐 公開':'🔒 只限邀請';$('pubHint').textContent=S.pub?'陌生人可以用「隨機加入」進來':'只有收到你連結的人能進';
-  if(local){$('nOut').textContent=S.pl.length;if(+$('names').dataset.n!==S.pl.length){$('names').dataset.n=S.pl.length;$('names').innerHTML=S.pl.map((p,i)=>`<input id="nm${i}" maxlength="8" value="${esc(p.name)}" aria-label="玩家${i+1}名字">`).join('')}}
-  $('codeOut').textContent=roomCode;
-  $('whoList').innerHTML=S.pl.map(p=>`<span class="${p.dev===myId?'me':''} ${p.on?'':'off'}">${esc(p.name)}${p.id===S.pl[0].id?' 👑':''}${p.dev===myId&&p.id!==myId?` <a data-rm="${esc(p.id)}" style="cursor:pointer;padding:0 4px">✕</a>`:''}</span>`).join('');
-  $('hostBox').classList.toggle('hide',!isHost);
-  if(isHost){$('dOut').textContent=S.d;$('dHint').textContent=S.d===REC[S.pl.length]?S.pl.length+' 人的建議值':'建議 '+REC[S.pl.length]+' 顆';$('startBtn').disabled=S.pl.length<2;
-    $('lobbyNote').textContent=S.pl.length<2?'把連結傳給朋友，至少要 2 個人才能開始':''}
-  else $('lobbyNote').textContent='等房主開始…（'+S.pl.length+' 人）';
-}
+const mineN=()=>R.st?R.st.pl.filter(p=>p.dev===myId).length:0;
+const meTag=p=>!local&&p.dev===myId&&mineN()===1?'（你）':'';
+const isMyTurn=()=>{const s=R&&R.st;return !!(s&&s.pl[s.turn]&&s.pl[s.turn].dev===myId&&(s.phase==='ready'||s.phase==='fready'))};
 function renderBoard(fresh=[]){
-  $('players').innerHTML=S.pl.map((p,i)=>`<div class="pl ${i===S.turn?'on':''} ${p.dice===0?'out':''} ${p.on?'':'off'}"><b class="${p.dev===myId?'me':''}">${esc(p.name)}${meTag(p)}</b><div class="m">🎲 ${p.dice} 顆</div><div class="m">🍺 ${p.cups} 杯</div></div>`).join('');
-  const nl=needL(S),nr=needR(S);
-  $('lSlots').innerHTML=[6,5,4,3,2,1].map((v,i)=>i<S.L.length?die(v,fresh.includes('L'+v)?'new':''):`<div class="slot ${v===nl?'need':''}">${v}</div>`).join('');
-  $('rSlots').innerHTML=[1,2,3,4,5,6].map((v,i)=>i<S.R.length?die(v,fresh.includes('R'+v)?'new':''):`<div class="slot ${v===nr?'need':''}">${v}</div>`).join('');
-  $('lState').innerHTML=nl?'要 '+nl:'<span class="done">✔ 到底</span>';
-  $('rState').innerHTML=nr?'要 '+nr:'<span class="done">✔ 到底</span>';
-  const done=S.L.length+S.R.length,pct=done/12*100;$('fill').style.width=pct+'%';
-  const x=`${Math.max(6,Math.min(92,pct))}%`;$('bao').style.left=x;$('bubble').style.left=x;
-  $('bubble').textContent=BUB.filter(b=>done>=b[0]).pop()[1];
+  const s=R.st;
+  $('players').innerHTML=s.pl.map((p,i)=>`<div class="pl ${i===s.turn?'on':''} ${p.dice===0?'out':''} ${online(p.dev)?'':'off'}"><b class="${p.dev===myId&&!local?'me':''}">${esc(p.name)}${meTag(p)}</b><div class="m">🎲 ${p.dice} 顆</div><div class="m">🍺 ${p.cups||0} 杯</div></div>`).join('');
+  const nl=needL(s),nr=needR(s);
+  $('lSlots').innerHTML=[6,5,4,3,2,1].map((v,i)=>i<s.L.length?die(v,fresh.includes('L'+v)?'new':''):`<div class="slot ${v===nl?'need':''}">${v}</div>`).join('');
+  $('rSlots').innerHTML=[1,2,3,4,5,6].map((v,i)=>i<s.R.length?die(v,fresh.includes('R'+v)?'new':''):`<div class="slot ${v===nr?'need':''}">${v}</div>`).join('');
+  $('lState').innerHTML=nl?'要 '+nl:'<span class="done">✔ 到底</span>';$('rState').innerHTML=nr?'要 '+nr:'<span class="done">✔ 到底</span>';
+  const done=s.L.length+s.R.length,pct=done/12*100;$('fill').style.width=pct+'%';
+  const x=`${Math.max(6,Math.min(92,pct))}%`;$('bao').style.left=x;$('bubble').style.left=x;$('bubble').textContent=BUB.filter(b=>done>=b[0]).pop()[1];
   if(fresh.length){$('bao').classList.remove('yay');void $('bao').offsetWidth;$('bao').classList.add('yay')}
-  const cur=S.pl[S.turn],mine=isMyTurn();
+  const cur=s.pl[s.turn],mine=isMyTurn();
   $('cup').classList.toggle('mine',mine);
-  $('helpBtn').classList.toggle('hide',!(isHost&&cur&&!cur.on&&(S.phase==='ready'||S.phase==='fready')));
-  if(S.phase==='ready'||S.phase==='fready'){
+  $('watchNote').classList.toggle('hide',local||s.pl.some(p=>p.dev===myId));
+  $('helpBtn').classList.toggle('hide',!(cur&&!online(cur.dev)&&(s.phase==='ready'||s.phase==='fready')));
+  if(s.phase==='ready'||s.phase==='fready'){
     if(!$('cup').classList.contains('shake')){$('cup').classList.remove('up');$('cup').classList.add('idle');$('rolled').innerHTML=''}
-    $('hint').textContent='🎲 × '+cur.dice;
-    const fin=S.phase==='fready';
-    if(mine){say(mineN()>1?(fin?'最後一把！換 '+esc(cur.name)+' 甩':'換 '+esc(cur.name)+' 甩！'):(fin?'最後一把！換你甩':'換你了！'),(motionOn?'拿起手機用力甩，停下來就開盅':'按住骰盅左右甩幾下，放開就開盅')+(fin?'，開出幾點喝幾杯 🍻':''),fin?'drink':'good');buzz([80,60,80])}
-    else say((fin?'最後一把：':'輪到 ')+esc(cur.name),fin?'把剩下的骰子甩出來，開出幾點喝幾杯':'等他甩骰子…');
-  }else if(S.phase==='end')say('兩排都到底了！','剩骰子的人準備最後甩一把','good');
+    $('hint').textContent='🎲 × '+cur.dice;const fin=s.phase==='fready',nm=esc(cur.name);
+    if(mine){const who=mineN()>1?'換 '+nm+' ':'換你';say(fin?'最後一把！'+who+'甩':who+'甩！',(motionOn?'拿起手機用力甩，停下來就開盅':'按住骰盅左右甩幾下，放開就開盅')+(fin?'，開出幾點喝幾杯 🍻':''),fin?'drink':'good');
+      if(lastBuzz!==s.seq){lastBuzz=s.seq;buzz([80,60,80])}}
+    else say((fin?'最後一把：':'輪到 ')+nm,fin?'把剩下的骰子甩出來，開出幾點喝幾杯':'等他甩骰子…');
+  }else if(s.phase==='end')say('兩排都到底了！','剩骰子的人準備最後甩一把','good');
 }
-function scatter(r){
-  const cells=[];for(let row=0;row<2;row++)for(let c=0;c<6;c++)cells.push([c,row]);cells.sort(()=>Math.random()-.5);
-  $('rolled').innerHTML=r.map((v,i)=>{const[c,row]=cells[i%12];return die(v,'',`--x:${c*15.5+Math.random()*2}%;--y:${row*56+2+Math.random()*6}px;--r:${Math.round(Math.random()*50-25)}deg;--dl:${i*45}ms`)}).join('');
-}
+let lastBuzz=0;
+function scatter(r){const cells=[];for(let row=0;row<2;row++)for(let c=0;c<6;c++)cells.push([c,row]);cells.sort(()=>Math.random()-.5);
+  $('rolled').innerHTML=r.map((v,i)=>{const[c,row]=cells[i%12];return die(v,'',`--x:${c*15.5+Math.random()*2}%;--y:${row*56+2+Math.random()*6}px;--r:${Math.round(Math.random()*50-25)}deg;--dl:${i*45}ms`)}).join('')}
 function playRoll(L){
-  busy=true;const p=S.pl[L.pi],nm=L.pi!=null&&p?esc(p.name):'';
+  busy=true;const p=R.st.pl[L.pi],nm=p?esc(p.name):'';
   $('cup').classList.remove('idle','mine');$('cup').classList.add('shake');$('hint').textContent='';
-  if(L.pi!==S.pl.findIndex(q=>q.id===myId))tick(6);
+  if(!p||p.dev!==myId)tick(6);
   setTimeout(()=>{
     $('cup').classList.remove('shake');scatter(L.r);$('cup').classList.add('up');tick(10);buzz([30,40,30]);
     setTimeout(()=>{
       const rs='開出 '+L.r.join('、');
-      if(L.final){say(nm+' 喝 '+L.s+' 杯！🍻','開出 '+L.r.join('＋')+'＝'+L.s+' 點','drink');busy=false;renderBoardKeepDice();return}
-      const ds=$('rolled').querySelectorAll('.die');L.used.forEach((u,i)=>u&&ds[i].classList.add('use'));
+      if(L.final){say(nm+' 喝 '+L.s+' 杯！🍻','開出 '+L.r.join('＋')+'＝'+L.s+' 點','drink');busy=false;keepMsg();return}
+      const ds=$('rolled').querySelectorAll('.die');L.used.forEach((u,i)=>u&&ds[i]&&ds[i].classList.add('use'));
       if(!L.n){say(nm+' 喝一杯！🍺',rs+'｜一顆都接不上','drink');buzz([200])}
       else if(L.left===0)say(nm+' 接了 '+L.n+' 顆！',rs+'｜骰子出完，安全下莊 🎉','good');
       else say(nm+' 接了 '+L.n+' 顆！',rs+'｜還剩 '+L.left+' 顆','good');
-      setTimeout(()=>{L.used.forEach((u,i)=>u&&ds[i].classList.add('fly'));busy=false;renderBoardKeepDice(L.fresh||[])},L.n?700:200);
+      setTimeout(()=>{L.used.forEach((u,i)=>u&&ds[i]&&ds[i].classList.add('fly'));busy=false;keepMsg(L.fresh)},L.n?700:200);
     },900);
   },650);
 }
-function renderBoardKeepDice(fresh=[]){const keep=$('msg').innerHTML,cls=$('msg').className;renderBoard(fresh);if(S.phase==='shown'||S.phase==='fshown'||S.phase==='end'){$('msg').innerHTML=keep;$('msg').className=cls}if(S.phase==='end')say('兩排都到底了！','剩骰子的人準備最後甩一把','good')}
-function othersShake(){if(!isMyTurn()){$('cup').classList.remove('idle');$('cup').classList.add('shake');tick(3)}}
+function keepMsg(fresh=[]){if(!R.st||R.st.phase==='over'){onRoom();return}const k=$('msg').innerHTML,c=$('msg').className;renderBoard(fresh);
+  const ph=R.st.phase;if(ph==='shown'||ph==='fshown'){$('msg').innerHTML=k;$('msg').className=c}scheduleTimed()}
+function othersShake(){if(!isMyTurn()&&!busy){$('cup').classList.remove('idle');$('cup').classList.add('shake');tick(3)}}
 function renderResult(){
-  const rows=S.pl.map(p=>{const f=p.fin||{r:[],s:0};return{...p,r:f.r,s:f.s}}).sort((a,b)=>b.s-a.s);
+  const rows=R.st.pl.map(p=>{const f=p.fin||{r:[],s:0};return{...p,r:f.r||[],s:f.s||0}}).sort((a,b)=>b.s-a.s);
   $('resList').innerHTML=rows.map((p,k)=>`<div class="it"><b>${k===0&&p.s>0?'👑 ':''}${esc(p.name)}${meTag(p)}</b><div class="tot">${p.s} 杯</div>
     ${p.r.length?`<div class="dd">${p.r.map((v,i)=>die(v,'',`animation-delay:${i*80}ms`)).join('')}</div>`:''}
-    <div class="why">遊戲中已喝 ${p.cups} 杯｜${p.r.length?`剩 ${p.r.length} 顆開出 ${p.s} 點`:'骰子已出完，不用喝'}</div></div>`).join('');
-  $('againBtn').classList.toggle('hide',!isHost);$('resNote').textContent=isHost?'':'等房主按「再來一局」';
+    <div class="why">遊戲中已喝 ${p.cups||0} 杯｜${p.r.length?`剩 ${p.r.length} 顆開出 ${p.s} 點`:'骰子已出完，不用喝'}</div></div>`).join('');
+  $('leaveResBtn').classList.toggle('hide',local);
 }
+$('backRoomBtn').onclick=()=>txn(r=>{if(!r.st||r.st.phase!=='over')return;r.st=null;return r});
 
 
 let ac=null;
@@ -394,24 +493,27 @@ function tick(n=1){try{ac=ac||new (window.AudioContext||window.webkitAudioContex
   for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain(),s=t+k*.045;o.type='square';o.frequency.value=900+Math.random()*1500;
     g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05,s+.004);g.gain.exponentialRampToValueAtTime(.0001,s+.04);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.05)}}catch(e){}}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-let motionOn=false,shakeN=0,lastShake=0,lastA=null,stopT=null,sentShaking=false;
+let motionOn=false,motionAsked=false,shakeN=0,lastShake=0,lastA=null,stopT=null,sentShake=false;
 async function enableMotion(){
-  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){toast('沒有開啟，改用手指甩骰盅');return}}
-    window.addEventListener('devicemotion',onMotion);setTimeout(()=>{if(!motionOn)toast('這支手機讀不到晃動，改用手指甩骰盅')},1500)}catch(e){toast('改用手指甩骰盅')}
+  if(motionAsked)return;motionAsked=true;
+  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){motionAsked=false;return}}
+    window.addEventListener('devicemotion',onMotion)}catch(e){motionAsked=false}
 }
 function onMotion(e){
   const a=e.accelerationIncludingGravity||e.acceleration;if(!a||a.x==null)return;
-  if(!motionOn){motionOn=true;$('motionBtn').classList.add('hide');toast('甩手機已開啟 📳')}
+  if(!motionOn){motionOn=true;$('motionBtn').classList.add('hide')}
   if(lastA&&isMyTurn()&&!busy){const dv=Math.abs(a.x-lastA.x)+Math.abs(a.y-lastA.y)+Math.abs(a.z-lastA.z);
-    if(dv>14){const now=Date.now();if(now-lastShake>90){lastShake=now;shakeN++;myShake();tick(2);buzz(25);
+    if(dv>14){const t=Date.now();if(t-lastShake>90){lastShake=t;shakeN++;myShake();tick(2);buzz(25);
       clearTimeout(stopT);stopT=setTimeout(()=>{if(shakeN>=3)myRoll();else{shakeN=0;stopMyShake()}},450)}}}
   lastA={x:a.x,y:a.y,z:a.z};
 }
-function myShake(){if(!$('cup').classList.contains('shake')){$('cup').classList.remove('idle');$('cup').classList.add('shake');$('rolled').innerHTML=''}if(!sentShaking){sentShaking=true;send({t:'shaking',id:myId})}}
-function stopMyShake(){$('cup').classList.remove('shake');$('cup').classList.add('idle');sentShaking=false}
-function myRoll(){shakeN=0;sentShaking=false;clearTimeout(stopT);if(!isMyTurn())return;if(isHost)doRoll(myId);else send({t:'roll',id:myId})}
+function myShake(){if(!$('cup').classList.contains('shake')){$('cup').classList.remove('idle');$('cup').classList.add('shake');$('rolled').innerHTML=''}
+  if(!sentShake&&!local&&roomRef){sentShake=true;roomRef.child('shake').set({dev:myId,t:now()})}}
+function stopMyShake(){$('cup').classList.remove('shake');$('cup').classList.add('idle');sentShake=false}
+function myRoll(){shakeN=0;sentShake=false;clearTimeout(stopT);if(!isMyTurn())return;rollFor(myId)}
+function rollFor(dev){txn(r=>{if(!r.st)return;return applyRoll(r.st,dev)?r:undefined})}
 let drag=null;
-$('cup').addEventListener('pointerdown',e=>{tick(1);if(!isMyTurn()||busy)return;drag={x0:e.clientX,y0:e.clientY,lx:e.clientX,dir:0,flips:0};$('cup').setPointerCapture(e.pointerId);$('cup').classList.add('drag')});
+$('cup').addEventListener('pointerdown',e=>{tick(1);if(!isMyTurn()||busy)return;drag={x0:e.clientX,y0:e.clientY,lx:e.clientX,dir:0,flips:0};try{$('cup').setPointerCapture(e.pointerId)}catch(_){}$('cup').classList.add('drag')});
 $('cup').addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.lx,d=Math.sign(dx);
   if(Math.abs(dx)>4){if(d!==drag.dir){if(drag.dir)drag.flips++;drag.dir=d;tick(2);buzz(15)}drag.lx=e.clientX}
   const ox=Math.max(-90,Math.min(90,e.clientX-drag.x0)),oy=Math.max(-60,Math.min(30,e.clientY-drag.y0));
@@ -419,33 +521,27 @@ $('cup').addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-d
 function release(){if(!drag)return;const d=drag;drag=null;$('cup').classList.remove('drag');$('cup').style.transform='';
   if(d.flips>=2){tick(8);setTimeout(myRoll,150)}else{stopMyShake();$('hint').textContent='👉 按住骰盅左右多甩幾下再放開！';buzz(60)}}
 $('cup').addEventListener('pointerup',release);$('cup').addEventListener('pointercancel',release);
+$('helpBtn').onclick=()=>{const c=R.st&&R.st.pl[R.st.turn];if(c&&!online(c.dev))rollFor(c.dev)};
 
 
-function shareUrl(){return location.origin+location.pathname+'?room='+roomCode}
-$('hostBtn').onclick=()=>{enableMotion();hostRoom()};
-$('joinBtn').onclick=()=>{enableMotion();joinRoom()};
-$('motionBtn').onclick=enableMotion;
+let leaving=false;
+const shareUrl=()=>location.origin+location.pathname+'?room='+code;
+$('createBtn').onclick=()=>{enableMotion();createRoom()};
 $('localBtn').onclick=()=>{enableMotion();startLocal()};
-$('nMinus').onclick=()=>setCount(S.pl.length-1);
-$('nPlus').onclick=()=>setCount(S.pl.length+1);
-$('pubBtn').onclick=()=>{S.pub=!S.pub;if(S.pub)claimSlot();else dropSlot();update();toast(S.pub?'房間已公開，陌生人可以隨機加入':'已上鎖，只有收到連結的人能進')};
-$('leaveBtn').onclick=()=>{if(confirm(isHost&&!local&&conns.length?'你是房主，離開的話這局就結束了，確定嗎？':'確定要離開這局，回到首頁嗎？')){leaving=true;location.href=location.pathname}};
-$('randBtn').onclick=async()=>{if(typeof Peer==='undefined'){toast('網路好像沒連上');return}$('randBtn').disabled=true;$('roomList').innerHTML='<p class="sub" style="margin:10px 0 0">找公開房間中…</p>';
-  try{const f=await findRooms();$('roomList').innerHTML=f.length?f.map(r=>`<button class="ghost rm" data-code="${esc(r.code)}"><span>${esc(r.host)} 的房間</span><span>${esc(r.n)} 人｜加入 ›</span></button>`).join(''):'<p class="sub" style="margin:10px 0 0">現在沒有公開房間，自己開一個吧！</p>'}catch(e){$('roomList').innerHTML='<p class="sub" style="margin:10px 0 0">找不到，請再試一次</p>'}$('randBtn').disabled=false};
-$('roomList').onclick=e=>{const b=e.target.closest('[data-code]');if(!b)return;myName();location.href=location.pathname+'?room='+encodeURIComponent(b.dataset.code)};
-$('addBtn').onclick=()=>{const n=$('addName').value.trim();if(!n){$('addName').focus();return}$('addName').value='';if(isHost)addLocal(myId,n);else send({t:'addLocal',id:myId,name:n})};
-$('whoList').onclick=e=>{const a=e.target.closest('[data-rm]');if(!a)return;if(isHost)rmLocal(myId,a.dataset.rm);else send({t:'rmLocal',id:myId,pid:a.dataset.rm})};
-$('homeBtn').onclick=$('backBtn').onclick=()=>{leaving=true;location.href=location.pathname};
+$('joinBtn').onclick=()=>{myName();enableMotion();if(!db){toast('連不上網路');return}joinRoom(inviteCode)};
+$('motionBtn').onclick=()=>{motionAsked=false;enableMotion();setTimeout(()=>toast(motionOn?'甩手機已開啟 📳':'這支手機讀不到晃動，用手指甩骰盅就好'),1200)};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(shareUrl());toast('連結已複製')}catch(e){prompt('複製這個連結',shareUrl())}};
-$('lineBtn').onclick=()=>{const t='🎲 骰子接龍開房了！點這裡進房間：'+shareUrl();
-  if(navigator.share){navigator.share({title:'骰子接龍',text:'🎲 骰子接龍開房了！點這裡進房間：',url:shareUrl()}).catch(()=>{})}
+$('lineBtn').onclick=()=>{const t='🧧 一起來玩！點這裡進我的房間：'+shareUrl();
+  if(navigator.share)navigator.share({title:'過年遊戲大廳',text:'🧧 一起來玩！點這裡進我的房間：',url:shareUrl()}).catch(()=>{});
   else location.href='https://line.me/R/msg/text/?'+encodeURIComponent(t)};
-$('dMinus').onclick=()=>{S.d=Math.max(2,S.d-1);S.custom=true;update()};
-$('dPlus').onclick=()=>{S.d=Math.min(10,S.d+1);S.custom=true;update()};
-$('startBtn').onclick=startGame;
-$('againBtn').onclick=()=>{if(!S.custom)S.d=REC[S.pl.length]||3;startGame()};
-$('helpBtn').onclick=()=>{const c=S.pl[S.turn];if(c)doRoll(c.dev)};
-window.addEventListener('beforeunload',e=>{if(!leaving&&isHost&&S&&S.phase!=='lobby'){e.preventDefault();e.returnValue=''}});
+const askLeave=()=>{if(local?confirm('確定要離開，回到大廳嗎？'):confirm(isHost()&&Object.keys(R.devs).length>1?'你是房主，離開後會自動交給房間裡其他人。確定離開嗎？':'確定要離開房間嗎？'))leaveRoom()};
+$('leaveRoomBtn').onclick=askLeave;$('leaveGameBtn').onclick=askLeave;$('leaveResBtn').onclick=askLeave;
+window.addEventListener('beforeunload',e=>{if(!leaving&&R&&R.st&&R.st.phase!=='over'&&local){e.preventDefault();e.returnValue=''}});
+
+
+if(inviteCode){$('inviteBox').classList.remove('hide');$('createBox').classList.add('hide');$('inviteNote').textContent='你被邀請進入房間 '+inviteCode+'，輸入名字就能進去。';
+  if(store.get('dcName','')&&db){joinRoom(inviteCode)}}
+listRooms();
 }
 </script>
 </body>
