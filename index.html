@@ -61,7 +61,7 @@ input.t{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:1
 .players{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
 .pl{flex:none;min-width:92px;padding:7px 10px;border-radius:14px;background:#00000033;border:2px solid transparent;font-size:13px;transition:transform .25s}
 .pl.on{border-color:var(--gold);background:#f2c14e22;transform:translateY(-2px)}
-.pl.out{opacity:.5}.pl.off b::after{content:" 斷線";color:#ff8a98;font-size:11px}
+.pl.out{opacity:.5}.pl.off b::after{content:" 🤖代打";color:#ff8a98;font-size:11px}
 .pl b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
 .pl b.me{color:var(--gold)}
 .pl .m{color:var(--mute);white-space:nowrap}
@@ -166,6 +166,7 @@ input.t{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:1
     <div class="games" id="gameList"></div>
   </div>
   <div class="card" id="setBox">
+    <div class="bar" id="nameRow" style="margin-bottom:6px"><input class="t" id="roomName" maxlength="16" placeholder="房間名稱" aria-label="房間名稱"><button class="ghost mini" id="nameBtn" style="min-height:44px">改名</button></div>
     <div class="row" id="pubRow"><span>誰能進來<small id="pubHint"></small></span><button class="ghost mini" id="pubBtn" style="min-height:44px"></button></div>
     <div class="row"><span>每人骰子<small id="dHint"></small></span><div class="step"><button id="dMinus" aria-label="減少骰子">−</button><output id="dOut">4</output><button id="dPlus" aria-label="增加骰子">＋</button></div></div>
     <button class="big" id="startBtn">開始遊戲</button>
@@ -351,7 +352,7 @@ let lastShakeT=0;
 
 function renderRoom(){
   const ms=members(),host=isHost();
-  $('roomTitle').textContent=R.name;
+  $('roomTitle').textContent=R.name;$('nameRow').classList.toggle('hide',local||!host);if(document.activeElement!==$('roomName'))$('roomName').value=R.name;
   $('codeBox').classList.toggle('hide',local);$('memBox').classList.toggle('hide',local);$('localBox').classList.toggle('hide',!local);
   $('pubRow').classList.toggle('hide',local);$('motionBtn').classList.toggle('hide',motionOn);
   $('codeOut').textContent=code;$('memCount').textContent=`（${ms.length} 人）`;
@@ -387,6 +388,7 @@ $('gameList').onclick=e=>{const b=e.target.closest('[data-game]');if(b&&!b.disab
 $('pubBtn').onclick=()=>txn(r=>{r.pub=!r.pub;return r}).then(()=>toast(R.pub?'房間已公開，大廳看得到':'已上鎖，只有收到連結的人能進'));
 $('dMinus').onclick=()=>txn(r=>{r.d=Math.max(2,r.d-1);r.dcustom=true;return r});
 $('dPlus').onclick=()=>txn(r=>{r.d=Math.min(10,r.d+1);r.dcustom=true;return r});
+$('nameBtn').onclick=()=>{const n=$('roomName').value.trim().slice(0,16);if(!n){$('roomName').focus();return}txn(r=>{if(r.host!==myId)return;r.name=n;return r}).then(()=>toast('房間名稱改好了'))};
 $('startBtn').onclick=()=>txn(r=>{
   if(local)readNames(r);const ms=Object.entries(r.members).map(([id,m])=>({id,...m})).sort((a,b)=>(a.j||0)-(b.j||0));
   if(ms.length<2){toast('至少要 2 個人');return}
@@ -419,7 +421,9 @@ function advance(s){
 }
 let timedKey='',timedT=null;
 function scheduleTimed(){
-  const s=R&&R.st;if(!s||!DELAY[s.phase]){clearTimeout(timedT);timedKey='';return}
+  const s=R&&R.st;
+  if(s&&(s.phase==='ready'||s.phase==='fready')&&!local&&s.pl[s.turn]&&!online(s.pl[s.turn].dev)){const k='bot'+s.seq;if(k!==timedKey){timedKey=k;clearTimeout(timedT);const seq=s.seq,dev=s.pl[s.turn].dev;timedT=setTimeout(()=>txn(r=>{if(!r.st||r.st.seq!==seq||r.devs[dev])return;return applyRoll(r.st,dev)?r:undefined}),2500+(isHost()?0:800+Math.random()*800))}return}
+  if(!s||!DELAY[s.phase]){clearTimeout(timedT);timedKey='';return}
   const key=s.phase+s.seq;if(key===timedKey)return;timedKey=key;clearTimeout(timedT);
   const seq=s.seq,wait=Math.max(0,DELAY[s.phase]-(now()-(s.at||now())))+(isHost()?0:600+Math.random()*600);
   timedT=setTimeout(()=>txn(r=>{if(!r.st||r.st.seq!==seq)return;if(!advance(r.st))return;return r}),wait);
@@ -446,13 +450,13 @@ function renderBoard(fresh=[]){
   const cur=s.pl[s.turn],mine=isMyTurn();
   $('cup').classList.toggle('mine',mine);
   $('watchNote').classList.toggle('hide',local||s.pl.some(p=>p.dev===myId));
-  $('helpBtn').classList.toggle('hide',!(cur&&!online(cur.dev)&&(s.phase==='ready'||s.phase==='fready')));
+  $('helpBtn').classList.add('hide');
   if(s.phase==='ready'||s.phase==='fready'){
     if(!$('cup').classList.contains('shake')){$('cup').classList.remove('up');$('cup').classList.add('idle');$('rolled').innerHTML=''}
     $('hint').textContent='🎲 × '+cur.dice;const fin=s.phase==='fready',nm=esc(cur.name);
     if(mine){const who=mineN()>1?'換 '+nm+' ':'換你';say(fin?'最後一把！'+who+'甩':who+'甩！',(motionOn?'拿起手機用力甩，停下來就開盅':'按住骰盅左右甩幾下，放開就開盅')+(fin?'，開出幾點喝幾杯 🍻':''),fin?'drink':'good');
       if(lastBuzz!==s.seq){lastBuzz=s.seq;buzz([80,60,80])}}
-    else say((fin?'最後一把：':'輪到 ')+nm,fin?'把剩下的骰子甩出來，開出幾點喝幾杯':'等他甩骰子…');
+    else say((fin?'最後一把：':'輪到 ')+nm,!online(cur.dev)?'🤖 他斷線了，電腦幫他甩…':fin?'把剩下的骰子甩出來，開出幾點喝幾杯':'等他甩骰子…');
   }else if(s.phase==='end')say('兩排都到底了！','剩骰子的人準備最後甩一把','good');
 }
 let lastBuzz=0;
